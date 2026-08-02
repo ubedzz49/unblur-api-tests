@@ -1,0 +1,23 @@
+name: Integration (live)
+
+# manual trigger only -- this suite hits real production infrastructure and creates real
+# (sandboxed) data every run, deliberately not something to run automatically on every push.
+# Requires INTERNAL_SERVICE_TOKEN as a repository secret (added by a human, not this workflow).
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install
+      - run: npm run test:integration
+        env:
+          INTERNAL_SERVICE_TOKEN: ${{ secrets.INTERNAL_SERVICE_TOKEN }}
