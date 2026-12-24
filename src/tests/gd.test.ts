@@ -38,7 +38,8 @@ describe("group discussions", () => {
 
     const joinUrl = await apiRequest(config.gatewayBaseUrl, `/gds/${gdId}/join-url`, { headers: authHeader(organizer) });
     expect(joinUrl.status).toBe(200);
-    expect((joinUrl.body as { joinUrl: string }).joinUrl).toContain("daily.co");
+    // a real room on whichever provider meeting-service runs (Daily, or LiveKit with a token)
+    expect((joinUrl.body as { joinUrl: string }).joinUrl).toMatch(/daily\.co|provider=livekit&.*token=/);
 
     // completes with zero real speaking time recorded -- matches the real product flow
     // (voting opens AFTER completion, not before, see ARCHITECTURE_DECISIONS.md)
