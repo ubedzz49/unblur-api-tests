@@ -51,7 +51,8 @@ describe("seminars", () => {
 
     const joinUrl = await apiRequest(config.gatewayBaseUrl, `/seminars/${seminarId}/join-url`, { headers: authHeader(host) });
     expect(joinUrl.status).toBe(200);
-    expect((joinUrl.body as { joinUrl: string }).joinUrl).toContain("daily.co");
+    // a real room on whichever provider meeting-service runs (Daily, or LiveKit with a token)
+    expect((joinUrl.body as { joinUrl: string }).joinUrl).toMatch(/daily\.co|provider=livekit&.*token=/);
 
     const strangerJoinUrl = await apiRequest(config.gatewayBaseUrl, `/seminars/${seminarId}/join-url`, {
       headers: authHeader(await createTestUser()),
